@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inclusive endpoints count points at distance exactly three, and integer coordinates allow the square to cross either coordinate axis.",
+      "clause": "lattice-radius-three",
+      "conclusion": "The closed square matches the source neighborhood together with its center, and the core threshold accounts for the one additional point.",
+      "definitions": "An integer pair lies in the product of the two inclusive intervals precisely when both coordinate differences have absolute value at most three.",
+      "dependencies": "The Lean fragment uses integer products, inclusive finset intervals and finset product from Mathlib.",
+      "hypotheses": "The source excludes the center from graph adjacency by requiring distinct vertices. The count uses the associated closed square and includes the center.",
+      "nonvacuity": "Every center belongs to its square, which has seven integer coordinates along each axis and forty nine lattice points in total.",
+      "quantifiers": "The closed square is defined for every integer pair, with dimension two and radius three fixed throughout the target.",
+      "scope_and_credit": "Definition one dot one and the following definition of the radius lattice graph in Navid Mehrdad’s paper specify this domain and radius.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set would satisfy the pointwise condition vacuously and is excluded by nonemptiness. Ties of the inside and outside neighbor counts are allowed.",
+      "clause": "finite-nonempty-core",
+      "conclusion": "At each candidate member, the majority condition is equivalent to a closed square intersection with cardinality at least twenty five.",
+      "definitions": "Finset represents a finite set without multiplicity. The predicate adds nonemptiness and specifies the local majority through the closed square count.",
+      "dependencies": "The predicate uses the preceding closed square and the equivalence from the source definition and equation two.",
+      "hypotheses": "Each member of the candidate must have at least as many graph neighbors in the candidate as in its complement in the entire lattice.",
+      "nonvacuity": "Section six describes a finite nonempty core of the stated radius, so the predicate has the nonempty domain needed for optimization.",
+      "quantifiers": "The candidate is a finset of integer pairs, and the local condition ranges over each member of that same candidate.",
+      "scope_and_credit": "Navid Mehrdad defines a core by this majority condition and minimizes cardinality. The target quantifies all finite candidates in his fixed graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exactly twenty five closed square points suffice. Exactly twenty four closed square points fail, since only twenty three adjacent points are inside.",
+      "clause": "closed-window-count",
+      "conclusion": "Equation two specializes in dimension two and radius three to the weak bound of twenty five, which the Lean comparison expresses in the same direction.",
+      "definitions": "The graph degree is forty eight. If the inside count is at least twenty four, it is at least the outside count. Adding the center gives threshold twenty five.",
+      "dependencies": "The comparison follows from the graph degree and the inclusion of the center, and the Lean count uses finite intersection cardinality.",
+      "hypotheses": "The center is a member of the candidate and so contributes one to its closed count. All other points counted are graph neighbors in the candidate.",
+      "nonvacuity": "Section six gives minimum closed square count twenty five for the witness, so the equality boundary occurs in the source.",
+      "quantifiers": "For each point that belongs to the candidate, the count is taken using the square centered at that point and its intersection with the same candidate.",
+      "scope_and_credit": "The equivalence specializes equation two in Navid Mehrdad’s paper. It applies to every finite candidate irrespective of its hull.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness larger than three hundred eighty eight cannot prove the equality. A witness of precisely that size may have the prescribed zonotope hull.",
+      "clause": "attainment",
+      "conclusion": "The equality on the witness cardinality establishes attainability at three hundred eighty eight and the corresponding upper bound on the global minimum.",
+      "definitions": "The witness is a core in the radius three planar graph, so it has the same closed square predicate as every candidate.",
+      "dependencies": "This clause uses the core predicate defined in the same target. The paper’s finite certificate supplies the mathematical witness for this obligation.",
+      "hypotheses": "The Lean witness satisfies nonemptiness and the count at all its members. No choice of a particular position or hull is required by the target.",
+      "nonvacuity": "The opening of section six subsection one gives the forced set with three hundred eighty eight points and minimum closed count twenty five.",
+      "quantifiers": "There must exist a finite set of integer pairs satisfying the core predicate and having the proposed cardinality exactly.",
+      "scope_and_credit": "Navid Mehrdad gives the witness and proves the optimum within his prescribed hull. His candidate global value also requires the separate universal lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. A core of at most three hundred eighty seven vertices would refute the bound, including one whose hull is enlarged.",
+      "clause": "global-lower-bound",
+      "conclusion": "The cardinality is bounded below by the candidate value. Combined with attainment this says that the candidate value is the exact global minimum.",
+      "definitions": "The core predicate is the same as for the existential witness. Minimum refers to cardinality rather than inclusion among subsets.",
+      "dependencies": "The statement depends on the shared core definition. The paper’s finite search ceiling and limited solver coverage leave the global lower bound open.",
+      "hypotheses": "There is no hull, width or connectivity condition on the candidate. The sole antecedent is the finite nonempty core condition in the full lattice.",
+      "nonvacuity": "The witnessed core makes the universal lower bound a statement about an inhabited class, and its cardinality makes the proposed bound sharp if true.",
+      "quantifiers": "For every finite set of integer pairs, if the set is a core, then its cardinality must be at least three hundred eighty eight.",
+      "scope_and_credit": "The bound addresses the global question posed by Navid Mehrdad in section seven. His preceding hull-restricted certificate and the independently solved thin ring have narrower scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83175e2b26403ba280e7a5382570771d620d2b3d3c74c5beb92e17cb6c2020cc",
+  "repository": "lean4human/L4H-20261211-230640-EB1B-MehrdadRadiusThreeGlobalMinimumCore",
+  "reviewer_operation": "site-review-tL1jXIXC60u1iBMc9CAb0ne-mN0SvOIoeCbMBUoDWOw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source specifies the full planar radius three graph and the majority condition in definition one dot one and equation two. It proposes the value three hundred eighty eight after proposition five dot ten and asks for the global minimum in section seven subsection two. The frozen statement retains the global question and the explicit candidate. Its Lean proposition uses all finite nonempty cores, requires an attained value and imposes the lower bound universally. The prescribed hull and limited computation describe the author’s partial results. The proposed equality makes no uniqueness or hull restriction claim.",
+  "source_digest": "e08348a6e2fd3a0b6dec17f483064a6a487662cb09f418a4f6554f429652f9a1",
+  "target_id": "proposition"
+}

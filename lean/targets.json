@@ -24,6 +24,30 @@
           "value": "半径三是平面全局最小值尚待确定的首个半径。确定该值需要覆盖凸包比指定带状多边形更大的核心。验证候选值需要对所有有限核心成立的下界，以及达到该下界的核心。"
         }
       },
+      "review": {
+        "boundary_cases": "The square includes its edges, its corners and its center. The empty set is excluded, and a singleton fails the count. The same criterion applies to disconnected candidates.",
+        "correspondence": {
+          "conclusion": "The candidate is the exact global minimum if a core of that cardinality exists and every finite nonempty core has at least that cardinality.",
+          "correspondence": "Two inclusive integer intervals give the closed square. Its intersection with the candidate finset counts the center and at least twenty four other vertices at each center. The two final clauses give attainment and a universal lower bound.",
+          "definitions": "The source takes integer pairs with distinct points adjacent at sup norm distance at most three. A core is a finite nonempty set satisfying the local majority condition at each member.",
+          "hypotheses": "The graph has fixed dimension two and fixed radius three. The only conditions on candidates are finiteness, nonemptiness and the local majority condition.",
+          "reviewer": "site-review-tL1jXIXC60u1iBMc9CAb0ne-mN0SvOIoeCbMBUoDWOw",
+          "scope": "The proposition settles the source author’s explicit candidate value. The broader numerical question remains in the statement. A disproof would refute the candidate value and could leave the exact smaller minimum to be determined.",
+          "source_statement": "The opening of subsection two in section seven asks for the global radius three minimum. The paragraph after proposition five dot ten explicitly proposes three hundred eighty eight as the global value."
+        },
+        "dependencies": "The mathematical interpretation uses definition one dot one and equation two. The statement uses Mathlib finsets, inclusive integer intervals, intersection and cardinality. The source witness and restricted optimum provide context for the global question.",
+        "domains": "The points range over all ordered pairs of integers. Finsets represent precisely finite subsets of this lattice, with no restriction on signs, position, connectivity or hull.",
+        "evidence": {
+          "audit_sha256": "6d3ecfbe1ac909e7fee4825b00c0f6ffccc8107e678a4a3fd20939478d0ffba6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83175e2b26403ba280e7a5382570771d620d2b3d3c74c5beb92e17cb6c2020cc"
+        },
+        "nonvacuity": "Section six exhibits a three hundred eighty eight point core with minimum closed square count twenty five, so the class of cores is nonempty and the lower bound clause is substantive.",
+        "preparer": "site-publication-12e628fe55d5ffc45ae63b8b863f8d7c6821f4de",
+        "reviewer": "site-review-tL1jXIXC60u1iBMc9CAb0ne-mN0SvOIoeCbMBUoDWOw",
+        "source_sha256": "e08348a6e2fd3a0b6dec17f483064a6a487662cb09f418a4f6554f429652f9a1",
+        "target_digest": "83c43a486343269eab238c361a4357f99f200920a25a2649dd5625d5f9b619ea"
+      },
       "source": {
         "authors": [
           "Navid Mehrdad"
@@ -34,7 +58,7 @@
         "revision": "12e628fe55d5ffc45ae63b8b863f8d7c6821f4de",
         "sha256": "e08348a6e2fd3a0b6dec17f483064a6a487662cb09f418a4f6554f429652f9a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "83c43a486343269eab238c361a4357f99f200920a25a2649dd5625d5f9b619ea"
     }
   }
