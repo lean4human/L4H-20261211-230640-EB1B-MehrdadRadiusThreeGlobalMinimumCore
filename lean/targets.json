@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-230640-EB1B-MehrdadRadiusThreeGlobalMinimumCore",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G_{2,3}$ be the graph on $\\mathbb{Z}^2$ in which two distinct points $p$ and $q$ are adjacent if $\\lVert p-q\\rVert_\\infty\\le 3$. A core is a finite nonempty vertex set $S$ such that every $p\\in S$ has at least as many neighbors in $S$ as outside $S$. Equivalently, with $B_3(p)=p+[-3,3]^2$, each $p\\in S$ satisfies\n$$\n\\lvert S\\cap B_3(p)\\rvert\\ge 25.\n$$\nThe closed-square count includes the center.\n\nWhat is the global minimum cardinality $c_{2,3}$ of a core of $G_{2,3}$? Is $c_{2,3}=388$, the global value proposed by Mehrdad? The paper gives a core with $388$ points and proves optimality among cores contained in a lattice translate of its prescribed zonotope $H_3$.",
+          "title": "Mehrdad’s radius-three planar minimum core question",
+          "value": "Determining the minimum at the first unsettled planar radius requires accounting for cores whose hulls extend beyond the prescribed zonotope. The proposed value asks for a lower bound holding for every finite core and attained by a core."
+        },
+        "zh": {
+          "statement": "设 $G_{2,3}$ 为以 $\\mathbb{Z}^2$ 为顶点集的图。两个不同的点 $p$ 和 $q$ 在 $\\lVert p-q\\rVert_\\infty\\le 3$ 时相邻。核心是有限非空顶点集 $S$，其中每个 $p\\in S$ 在 $S$ 内的邻点数至少与在 $S$ 外的邻点数一样多。等价地，记 $B_3(p)=p+[-3,3]^2$，则每个 $p\\in S$ 都满足\n$$\n\\lvert S\\cap B_3(p)\\rvert\\ge 25.\n$$\n闭正方形内的计数包含中心点。\n\n$G_{2,3}$ 的核心在全局范围内最少有多少个点？Mehrdad 提出的全局候选值 $c_{2,3}=388$ 是否成立？论文给出了一个有 $388$ 个点的核心，并证明它在所有含于指定带状多边形 $H_3$ 的某个格平移内的核心中达到最小值。",
+          "title": "Mehrdad 的半径三平面格图全局最小核心问题",
+          "value": "半径三是平面全局最小值尚待确定的首个半径。确定该值需要覆盖凸包比指定带状多边形更大的核心。验证候选值需要对所有有限核心成立的下界，以及达到该下界的核心。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Navid Mehrdad"
+        ],
+        "locator": "Section Seven, subsection Two, opening paragraph on page seventeen. Page twelve, the paragraph after Proposition Five dot Ten proposing a global value for radius three.",
+        "path": "README.md",
+        "prior_credit": "Navid Mehrdad posed the global radius-three problem, proposed the value three hundred eighty-eight, established the optimum within the prescribed hull, and proved a finite search ceiling for smaller counterexamples.",
+        "revision": "12e628fe55d5ffc45ae63b8b863f8d7c6821f4de",
+        "sha256": "e08348a6e2fd3a0b6dec17f483064a6a487662cb09f418a4f6554f429652f9a1"
+      },
+      "state": "preparing",
+      "target_digest": "83c43a486343269eab238c361a4357f99f200920a25a2649dd5625d5f9b619ea"
+    }
+  }
 }
